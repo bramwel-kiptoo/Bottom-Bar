@@ -1,4 +1,4 @@
-package com.example.bottombar
+package com.example.bottombar.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

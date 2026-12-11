@@ -1,4 +1,4 @@
-package com.example.bottombar
+package com.example.bottombar.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,13 +10,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun MemberScreen(){
+fun HomeScreen(){
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(20.dp),
         verticalArrangement = Arrangement.Center
     ) {
-        Text("Church member")
+        Text("Welcome to Dashboard")
     }
 }
