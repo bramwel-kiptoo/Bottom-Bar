@@ -7,7 +7,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -19,26 +18,28 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
+import androidx.navigation3.runtime.NavKey
+import com.example.bottombar.keys.Finance
+import com.example.bottombar.keys.Home
+import com.example.bottombar.keys.Member
+import com.example.bottombar.keys.Profile
 
 @Composable
 fun MainScreen() {
-    val navController = rememberNavController()
-
-    var selectedScreen by remember { mutableStateOf("home") }
+    var selectedScreen by remember { mutableStateOf<NavKey>(Home) }
 //    this variable remembers which screen is selected
+
+
 
     Scaffold(
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(
-                    selected = selectedScreen == "home", //this check whether home is currently selected
+                    selected = selectedScreen == Home, //this check whether home is currently selected
                     // == means comparison
-                    onClick = { selectedScreen = "home" },
+                    onClick = { selectedScreen = Home },
                     icon = {
                         Icon(
                             imageVector = Icons.Default.Home,
@@ -48,8 +49,8 @@ fun MainScreen() {
                     label = { Text("Home") }
                 )
                 NavigationBarItem(
-                    selected = selectedScreen == "member",
-                    onClick = { selectedScreen = "member"},
+                    selected = selectedScreen == Member,
+                    onClick = { selectedScreen = Member },
                     icon = {
                         Icon(
                             imageVector = Icons.Default.Group,
@@ -60,46 +61,49 @@ fun MainScreen() {
                         Text("Member")
                     }
                 )
+
                 NavigationBarItem(
-                    selected = selectedScreen == "finance",
-                    onClick = { selectedScreen = "finance" },
+                    selected = selectedScreen == Finance,
+                    onClick = { selectedScreen = Finance },
                     icon = {
                         Icon(
                             imageVector = Icons.Default.AccountBalance,
                             contentDescription = "Finance"
                         )
-                    }
+                    },
+                    label = { Text("Finance") }
                 )
                 NavigationBarItem(
-                    selected = selectedScreen == "profile",
-                    onClick = { selectedScreen = "profile" },
+                    selected = selectedScreen == Profile,
+                    onClick = { selectedScreen = Profile },
                     icon = {
                         Icon(
                             imageVector = Icons.Default.Person,
                             contentDescription = "Profile"
                         )
-                    }
+                    },
+                    label = { Text("Profile") }
                 )
-
-
             }
         }
     ) { innerPadding ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-
-        ){
-            when(selectedScreen){
-                "home" -> HomeScreen()
-                "member" -> MemberScreen()
-                "finance" -> FinanceScreen()
-                "profile" -> ProfileScreen()
+                .padding(innerPadding),
+            contentAlignment = Alignment.Center
+        ) {
+            when (selectedScreen) {
+                Home -> HomeScreen(
+                    onMembersClick = { selectedScreen = Member },
+                    onFinanceClick = { selectedScreen = Finance }
+                )
+                Member -> MemberScreen(
+                    onBackClick = { selectedScreen = Home}
+                )
+                Finance -> FinanceScreen()
+                Profile -> ProfileScreen()
             }
         }
     }
 }
-
-
-

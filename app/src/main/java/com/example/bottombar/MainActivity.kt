@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             BottomBarTheme {
-
+                MainScreen()
             }
         }
     }
@@ -33,6 +33,6 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun GreetingPreview() {
     BottomBarTheme {
-        MainScreen()
+        AppNavigation()
      }
 }
